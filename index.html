@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bella Roma — Trattoria &amp; Pizzeria à Saint-Leu-la-Forêt</title>
+<meta name="description" content="Bella Roma, restaurant italien à Saint-Leu-la-Forêt : pizzas au feu de bois, pâtes maison, viandes, cave italienne. 115 Rue de Paris, 95320 Saint-Leu-la-Forêt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Petit+Formal+Script&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FBF3E2;
+    --cream-2:#F4E9D2;
+    --ink:#241C15;
+    --blue:#1E3E5C;
+    --blue-deep:#132B40;
+    --lemon:#F0B429;
+    --lemon-deep:#C98A0E;
+    --terracotta:#AE3626;
+    --olive:#65703F;
+    --line: rgba(30,62,92,0.18);
+    --shadow: 0 18px 40px -20px rgba(20,30,20,0.35);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.display{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    margin:0;
+  }
+  .script{
+    font-family:'Petit Formal Script',cursive;
+    font-weight:400;
+  }
+  a{color:inherit;}
+  img,svg{display:block;max-width:100%;}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 28px;}
+
+  /* ---------- Tile motif (signature element) ---------- */
+  .tile-corner{
+    width:44px;height:44px;flex:0 0 auto;
+  }
+  .tile-strip{
+    height:14px;width:100%;
+    background:
+      repeating-linear-gradient(135deg, var(--blue) 0 6px, var(--lemon) 6px 12px, var(--cream) 12px 18px, var(--blue) 18px 24px);
+    opacity:0.9;
+  }
+  .lemon-icon{width:22px;height:22px;}
+
+  /* ---------- Nav ---------- */
+  header.site{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,243,226,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;align-items:center;justify-content:space-between;
+    padding:14px 28px;max-width:1180px;margin:0 auto;
+  }
+  .brand{display:flex;align-items:center;gap:10px;font-size:1.5rem;color:var(--blue-deep);text-decoration:none;}
+  .brand svg{width:28px;height:28px;}
+  nav.links{display:flex;gap:28px;font-size:0.92rem;font-weight:600;letter-spacing:0.02em;}
+  nav.links a{text-decoration:none;color:var(--ink);opacity:0.75;transition:opacity .15s, color .15s;padding-bottom:2px;border-bottom:2px solid transparent;}
+  nav.links a:hover{opacity:1;border-color:var(--lemon-deep);}
+  .call-btn{
+    background:var(--terracotta);color:#fff;border-radius:999px;
+    padding:10px 20px;font-weight:700;font-size:0.88rem;text-decoration:none;
+    box-shadow:var(--shadow);white-space:nowrap;
+  }
+  .menu-toggle{display:none;background:none;border:none;font-size:1.6rem;color:var(--blue-deep);cursor:pointer;}
+
+  @media (max-width:820px){
+    nav.links{position:fixed;inset:64px 0 0 0;background:var(--cream);flex-direction:column;padding:32px 28px;gap:22px;font-size:1.1rem;transform:translateX(100%);transition:transform .25s ease;overflow:auto;}
+    nav.links.open{transform:translateX(0);}
+    .menu-toggle{display:block;}
+  }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    background:radial-gradient(120% 160% at 15% 0%, #24486a 0%, var(--blue) 45%, var(--blue-deep) 100%);
+    color:var(--cream);
+    overflow:hidden;
+  }
+  .hero-inner{
+    max-width:1180px;margin:0 auto;padding:96px 28px 76px;
+    display:grid;grid-template-columns:1.15fr 0.85fr;gap:40px;align-items:center;
+  }
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:0.78rem;letter-spacing:0.16em;text-transform:uppercase;
+    color:var(--lemon);font-weight:700;margin-bottom:18px;
+  }
+  .eyebrow::before{content:'';width:26px;height:2px;background:var(--lemon);display:inline-block;}
+  .hero h1{
+    font-size:clamp(2.6rem, 6vw, 4.4rem);
+    line-height:0.98;
+    color:#fff;
+  }
+  .hero h1 .script{
+    display:block;font-size:1.5em;color:var(--lemon);
+    line-height:1;margin-bottom:6px;
+  }
+  .hero p.lede{
+    font-size:1.08rem;max-width:46ch;margin:22px 0 30px;color:#E8DFC7;line-height:1.6;
+  }
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:14px 26px;border-radius:999px;font-weight:700;font-size:0.95rem;
+    text-decoration:none;transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--lemon);color:var(--blue-deep);box-shadow:0 14px 30px -12px rgba(240,180,41,0.55);}
+  .btn-ghost{border:1.5px solid rgba(251,243,226,0.55);color:var(--cream);}
+  .hero-facts{
+    display:flex;gap:26px;margin-top:44px;flex-wrap:wrap;
+  }
+  .hero-facts div{border-left:2px solid var(--lemon);padding-left:12px;}
+  .hero-facts .num{font-family:'Fraunces',serif;font-size:1.5rem;color:#fff;display:block;}
+  .hero-facts .lbl{font-size:0.78rem;color:#C9BE9D;text-transform:uppercase;letter-spacing:0.08em;}
+
+  .hero-art{
+    position:relative;aspect-ratio:1/1;border-radius:28px;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(240,180,41,0.28), transparent 55%),
+      linear-gradient(160deg, #2c5478, #142c42);
+    border:1px solid rgba(251,243,226,0.18);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:var(--shadow);
+  }
+  .hero-art .plate{width:72%;}
+
+  /* ---------- Section shared ---------- */
+  section{padding:86px 0;}
+  .section-head{max-width:640px;margin:0 auto 48px;text-align:center;}
+  .section-head .eyebrow{color:var(--terracotta);justify-content:center;}
+  .section-head .eyebrow::before{background:var(--terracotta);}
+  .section-head h2{font-size:clamp(2rem,4vw,2.8rem);color:var(--blue-deep);}
+  .section-head p{color:#5b5142;margin-top:14px;font-size:1.02rem;line-height:1.6;}
+
+  /* ---------- About ---------- */
+  .about{background:#fff;}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center;}
+  .about-card{
+    background:var(--blue-deep);color:var(--cream);border-radius:24px;padding:38px;
+    position:relative;overflow:hidden;
+  }
+  .about-card::after{
+    content:'';position:absolute;right:-40px;bottom:-40px;width:180px;height:180px;
+    background:radial-gradient(circle, rgba(240,180,41,0.35), transparent 70%);
+  }
+  .about-card h3{font-size:1.6rem;color:var(--lemon);margin-bottom:12px;}
+  .about-card p{line-height:1.7;color:#E3D9BC;font-size:0.98rem;}
+  .about-text h2{font-size:clamp(1.9rem,3.4vw,2.5rem);color:var(--blue-deep);margin-bottom:18px;}
+  .about-text p{line-height:1.75;color:#4a4133;margin-bottom:16px;}
+  .pill-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;}
+  .pill{
+    border:1px solid var(--line);border-radius:999px;padding:7px 14px;
+    font-size:0.82rem;font-weight:600;color:var(--blue-deep);background:var(--cream-2);
+  }
+
+  /* ---------- Menu ---------- */
+  .menu-section{background:var(--cream-2);}
+  .tabs{
+    display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:44px;
+  }
+  .tab-btn{
+    background:#fff;border:1px solid var(--line);color:var(--blue-deep);
+    padding:10px 18px;border-radius:999px;font-weight:700;font-size:0.86rem;
+    cursor:pointer;transition:background .15s, color .15s, transform .15s;
+  }
+  .tab-btn:hover{transform:translateY(-1px);}
+  .tab-btn.active{background:var(--blue-deep);color:#fff;border-color:var(--blue-deep);}
+
+  .menu-panel{display:none;}
+  .menu-panel.active{display:block;animation:fade .35s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:translateY(0);}}
+
+  .menu-group{margin-bottom:40px;}
+  .menu-group h3{
+    font-size:1.05rem;letter-spacing:0.08em;text-transform:uppercase;
+    color:var(--terracotta);border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:18px;
+  }
+  .menu-list{display:grid;gap:18px;}
+  @media(min-width:760px){.menu-list{grid-template-columns:1fr 1fr;column-gap:40px;}}
+  .menu-item{display:flex;justify-content:space-between;gap:14px;align-items:baseline;}
+  .menu-item .name{font-weight:700;font-size:1rem;color:var(--ink);}
+  .menu-item .desc{display:block;font-weight:400;font-size:0.86rem;color:#6b6152;margin-top:2px;line-height:1.4;}
+  .menu-item .price{
+    font-family:'Fraunces',serif;font-weight:600;white-space:nowrap;color:var(--blue-deep);
+  }
+  .price-multi{font-size:0.82rem;font-weight:500;color:var(--blue-deep);text-align:right;line-height:1.5;}
+
+  .menu-note{
+    background:#fff;border:1px dashed var(--line);border-radius:16px;padding:20px 24px;
+    font-size:0.88rem;color:#6b6152;line-height:1.6;margin-top:8px;
+  }
+
+  /* ---------- Gallery strip (tile pattern) ---------- */
+  .tile-band{
+    height:26px;width:100%;
+    background-image: linear-gradient(45deg, var(--blue) 25%, transparent 25%), linear-gradient(-45deg, var(--blue) 25%, transparent 25%), linear-gradient(45deg, transparent 75%, var(--lemon) 75%), linear-gradient(-45deg, transparent 75%, var(--lemon) 75%);
+    background-size:26px 26px;
+    background-position:0 0, 0 13px, 13px -13px, -13px 0px;
+    background-color:var(--cream);
+  }
+
+  /* ---------- Info / contact ---------- */
+  .info{background:var(--blue-deep);color:var(--cream);}
+  .info .section-head p{color:#C9BE9D;}
+  .info .section-head .eyebrow{color:var(--lemon);}
+  .info .section-head .eyebrow::before{background:var(--lemon);}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:44px;}
+  .info-card{background:rgba(251,243,226,0.06);border:1px solid rgba(251,243,226,0.16);border-radius:22px;padding:32px;}
+  .info-card h3{color:var(--lemon);font-size:1.2rem;margin-bottom:16px;}
+  .hours-row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(251,243,226,0.12);font-size:0.94rem;}
+  .hours-row:last-child{border-bottom:none;}
+  .hours-row .day{color:#E3D9BC;font-weight:600;}
+  .hours-row .time{color:#C9BE9D;}
+  .contact-line{display:flex;gap:12px;align-items:flex-start;margin-bottom:18px;font-size:0.95rem;line-height:1.55;color:#E3D9BC;}
+  .contact-line strong{display:block;color:#fff;font-family:'Fraunces',serif;font-weight:600;font-size:1rem;margin-bottom:2px;}
+  .map-frame{border-radius:16px;overflow:hidden;border:1px solid rgba(251,243,226,0.2);margin-top:20px;}
+  .map-frame iframe{width:100%;height:220px;border:0;filter:grayscale(0.15) contrast(1.05);}
+
+  /* ---------- Footer ---------- */
+  footer{
+    background:var(--ink);color:#B9AF98;padding:36px 0;text-align:center;font-size:0.82rem;
+  }
+  footer a{color:var(--lemon);text-decoration:none;}
+
+  @media(max-width:900px){
+    .hero-inner{grid-template-columns:1fr;}
+    .hero-art{max-width:340px;margin:0 auto;order:-1;}
+    .about-grid{grid-template-columns:1fr;}
+    .info-grid{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="nav">
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 24 24" fill="none"><path d="M12 2c3 3 5 6 5 9a5 5 0 0 1-10 0c0-3 2-6 5-9Z" fill="#F0B429"/><path d="M8 15c2 2 6 2 8 0" stroke="#1E3E5C" stroke-width="1.4" stroke-linecap="round"/></svg>
+      <span class="script">Bella Roma</span>
+    </a>
+    <nav class="links" id="navLinks">
+      <a href="#about">La maison</a>
+      <a href="#carte">La carte</a>
+      <a href="#vins">La cave</a>
+      <a href="#infos">Infos &amp; réservation</a>
+    </nav>
+    <a class="call-btn" href="tel:+33139957079">01 39 95 70 79</a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu">☰</button>
+  </div>
+  <div class="tile-strip"></div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero" style="padding-top:0;">
+    <div class="hero-inner">
+      <div>
+        <span class="eyebrow">Trattoria &amp; Pizzeria · Saint-Leu-la-Forêt</span>
+        <h1><span class="script">Bella Roma</span>Une table italienne au cœur du Val d'Oise</h1>
+        <p class="lede">Pizzas napolitaines, pâtes maison, viandes grillées et une cave transalpine soigneusement choisie — dans une salle chaleureuse ou sur notre terrasse, à deux pas du centre de Saint-Leu.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-primary" href="#carte">Découvrir la carte</a>
+          <a class="btn btn-ghost" href="tel:+33139957079">Réserver — 01 39 95 70 79</a>
+        </div>
+        <div class="hero-facts">
+          <div><span class="num">115</span><span class="lbl">Rue de Paris, Saint-Leu</span></div>
+          <div><span class="num">7j/7</span><span class="lbl">sauf lundi midi</span></div>
+          <div><span class="num">4.2★</span><span class="lbl">avis clients</span></div>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg class="plate" viewBox="0 0 200 200" fill="none">
+          <circle cx="100" cy="100" r="92" fill="#F4E9D2"/>
+          <circle cx="100" cy="100" r="92" stroke="#F0B429" stroke-width="2"/>
+          <circle cx="100" cy="100" r="70" fill="#fff"/>
+          <circle cx="100" cy="100" r="58" fill="#E0533B"/>
+          <circle cx="70" cy="85" r="9" fill="#65703F"/>
+          <circle cx="128" cy="78" r="7" fill="#65703F"/>
+          <circle cx="112" cy="122" r="8" fill="#F4E9D2"/>
+          <circle cx="82" cy="118" r="7" fill="#F4E9D2"/>
+          <circle cx="100" cy="98" r="6" fill="#F4E9D2"/>
+          <circle cx="60" cy="105" r="5" fill="#65703F"/>
+          <circle cx="140" cy="105" r="5" fill="#65703F"/>
+        </svg>
+      </div>
+    </div>
+  </section>
+  <div class="tile-band"></div>
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="wrap about-grid">
+      <div class="about-text">
+        <span class="eyebrow" style="color:var(--terracotta);">La maison</span>
+        <h2>Une cuisine italienne franche, préparée sur place</h2>
+        <p>Bella Roma vous accueille à Saint-Leu-la-Forêt pour déguster une cuisine italienne et française généreuse : pizzas cuites au feu de bois, pâtes fraîches, escalopes et viandes grillées, sans oublier une carte de glaces et de vins italiens pensée pour prolonger le repas.</p>
+        <p>Salle chaleureuse, terrasse chauffée aux beaux jours, et une équipe qui vous conseille volontiers sur l'accord parfait entre votre plat et notre cave transalpine.</p>
+        <div class="pill-row">
+          <span class="pill">Pizza au feu de bois</span>
+          <span class="pill">Pâtes maison</span>
+          <span class="pill">Terrasse</span>
+          <span class="pill">Cave italienne</span>
+          <span class="pill">Menu enfant</span>
+        </div>
+      </div>
+      <div class="about-card">
+        <h3>À emporter aussi</h3>
+        <p>Envie de Bella Roma à la maison ? Toute la carte pizzas est disponible à emporter — appelez-nous et passez la porte au moment convenu, votre commande vous attend chaude.</p>
+        <p style="margin-top:18px;"><a class="btn btn-primary" href="tel:+33139957079" style="display:inline-flex;">Commander par téléphone</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- MENU -->
+  <section class="menu-section" id="carte">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">La carte</span>
+        <h2>Notre carte, page par page</h2>
+        <p>Composée comme au restaurant : les pizzas, les pâtes, les viandes, les entrées et les douceurs. Les tarifs ci-dessous sont ceux relevés sur la carte en salle — n'hésitez pas à les reconfirmer lors de votre venue.</p>
+      </div>
+
+      <div class="tabs" id="tabs">
+        <button class="tab-btn active" data-tab="pizzas">Pizzas</button>
+        <button class="tab-btn" data-tab="pates">Pâtes</button>
+        <button class="tab-btn" data-tab="viandes">Viandes &amp; escalopes</button>
+        <button class="tab-btn" data-tab="entrees">Entrées &amp; salades</button>
+        <button class="tab-btn" data-tab="enfants">Menu enfant</button>
+        <button class="tab-btn" data-tab="desserts">Desserts &amp; glaces</button>
+      </div>
+
+      <!-- PIZZAS -->
+      <div class="menu-panel active" data-panel="pizzas">
+        <div class="menu-group">
+          <h3>Les pizzas</h3>
+          <div class="menu-list">
+            <div class="menu-item"><span class="name">Margherita <span class="desc">Tomate, mozzarella, origan</span></span><span class="price">11 €</span></div>
+            <div class="menu-item"><span class="name">Coque <span class="desc">Tomate, mozzarella, œuf, origan</span></span><span class="price">12 €</span></div>
+            <div class="menu-item"><span class="name">Sicilienne <span class="desc">Tomate, câpres, olives, anchois, origan</span></span><span class="price">12 €</span></div>
+            <div class="menu-item"><span class="name">Napolitana <span class="desc">Tomate, mozzarella, câpres, olives, anchois, origan</span></span><span class="price">13 €</span></div>
+            <div class="menu-item"><span class="name">Regina <span class="desc">Tomate, mozzarella, jambon, champignons, origan</span></span><span class="price">13 €</span></div>
+            <div class="menu-item"><span class="name">Calzone <span class="desc">Tomate, mozzarella, jambon, œuf, origan</span></span><span class="price">13,50 €</span></div>
+            <div class="menu-item"><span class="name">Tonnarella <span class="desc">Tomate, mozzarella, thon, olive, oignons rôtis, origan</span></span><span class="price">13,50 €</span></div>
+            <div class="menu-item"><span class="name">Végétarienne <span class="desc">Tomate, tomates fraîches, poivrons, oignons, olives, courgettes, aubergines, champignons</span></span><span class="price">14 €</span></div>
+            <div class="menu-item"><span class="name">Quatre Saisons <span class="desc">Tomate, mozzarella, jambon, champignons, artichauts, olives, origan</span></span><span class="price">14 €</span></div>
+            <div class="menu-item"><span class="name">Roméo et Juliette <span class="desc">Tomate, mozzarella, champignons, artichauts, olives, coppa, origan</span></span><span class="price">14 €</span></div>
+            <div class="menu-item"><span class="name">Primavera <span class="desc">Tomate, mozzarella, olives, oignons rôtis, chorizo, origan</span></span><span class="price">14 €</span></div>
+            <div class="menu-item"><span class="name">Chef <span class="desc">Tomate, mozzarella, merguez, œuf, origan</span></span><span class="price">14 €</span></div>
+            <div class="menu-item"><span class="name">Berger <span class="desc">Tomate, mozzarella, lardons, fromage de chèvre, oignons rôtis, œuf, origan</span></span><span class="price">15,50 €</span></div>
+            <div class="menu-item"><span class="name">Royale <span class="desc">Tomate, mozzarella, viande hachée, oignons rôtis, œuf, origan</span></span><span class="price">14,50 €</span></div>
+            <div class="menu-item"><span class="name">Pescatore <span class="desc">Tomate, mozzarella, moules, crevettes, calamars, ail, persil, origan</span></span><span class="price">14,50 €</span></div>
+            <div class="menu-item"><span class="name">Gorgonzola <span class="desc">Tomate, tomates fraîches, mozzarella, gorgonzola, origan</span></span><span class="price">14,50 €</span></div>
+            <div class="menu-item"><span class="name">Trois Fromages <span class="desc">Tomate, mozzarella, chèvre, gorgonzola, origan</span></span><span class="price">15,50 €</span></div>
+            <div class="menu-item"><span class="name">Spéciale Bella Roma <span class="desc">Tomate, mozzarella, œuf, coppa, jambon de Parme, mortadelle, origan</span></span><span class="price">16 €</span></div>
+            <div class="menu-item"><span class="name">Pau Paul <span class="desc">Tomate, mozzarella, poulet, oignons rôtis, asperges, gorgonzola, œuf, origan</span></span><span class="price">16 €</span></div>
+            <div class="menu-item"><span class="name">San Pietro Saumon <span class="desc">Tomate, mozzarella, saumon, origan, crème fraîche</span></span><span class="price">17 €</span></div>
+            <div class="menu-item"><span class="name">Palermo <span class="desc">Tomate, mozzarella, champignons, jambon de Parme, origan</span></span><span class="price">17 €</span></div>
+            <div class="menu-item"><span class="name">Venus <span class="desc">Tomate, champignons, noix de Saint-Jacques, crème fraîche, ail, origan</span></span><span class="price">16,50 €</span></div>
+          </div>
+          <div class="menu-note">Ingrédient supplémentaire : 1 € (œuf, olives, artichauts, oignons, tomate, poivron, courgette, aubergine, câpres, anchois, champignons) · 2 € (viande hachée, merguez, poulet, lardons, jambon, coppa, chorizo) · 2,50 € (gorgonzola, chèvre, mozzarella, jambon de Parme). Toutes nos pizzas sont également disponibles à emporter.</div>
+        </div>
+      </div>
+
+      <!-- PATES -->
+      <div class="menu-panel" data-panel="pates">
+        <div class="menu-group">
+          <h3>Les pâtes</h3>
+          <div class="menu-list">
+            <div class="menu-item"><span class="name">All'Arrabbiata <span class="desc">Sauce tomate, oignons, piment</span></span><span class="price">10,50 €</span></div>
+            <div class="menu-item"><span class="name">Basilic <span class="desc">Sauce tomate, basilic, huile d'olive</span></span><span class="price">11 €</span></div>
+            <div class="menu-item"><span class="name">Bolognaise <span class="desc">Sauce tomate, viande hachée</span></span><span class="price">13 €</span></div>
+            <div class="menu-item"><span class="name">Carbonara <span class="desc">Lardons, crème fraîche, œuf</span></span><span class="price">13,50 €</span></div>
+            <div class="menu-item"><span class="name">Au saumon <span class="desc">Saumon, crème, vin blanc, échalotes</span></span><span class="price">16 €</span></div>
+            <div class="menu-item"><span class="name">Gorgonzola <span class="desc">Crème fraîche, gorgonzola</span></span><span class="price">15 €</span></div>
+            <div class="menu-item"><span class="name">Siciliana <span class="desc">Courgettes, aubergines, sauce tomate, huile d'olive, basilic</span></span><span class="price">13 €</span></div>
+            <div class="menu-item"><span class="name">Noix de Saint-Jacques <span class="desc">Petites noix de Saint-Jacques, crème fraîche, vin blanc, ail et persil</span></span><span class="price">16 €</span></div>
+            <div class="menu-item"><span class="name">Lasagne <span class="desc">Sauce bolognaise, béchamel maison, parmesan, mozzarella</span></span><span class="price">19 €</span></div>
+            <div class="menu-item"><span class="name">Au chorizo <span class="desc">Sauce tomate, poivron, chorizo, olives</span></span><span class="price">14,50 €</span></div>
+            <div class="menu-item"><span class="name">Au thon <span class="desc">Sauce tomate, thon, olives, câpres</span></span><span class="price">12,50 €</span></div>
+            <div class="menu-item"><span class="name">Cocktail de pâtes <span class="desc">Penne gorgonzola, linguine bolognaise, tagliatelle, basilic</span></span><span class="price">16 €</span></div>
+          </div>
+          <div class="menu-note">Pâtes au choix : penne, linguine ou tagliatelle.</div>
+        </div>
+      </div>
+
+      <!-- VIANDES -->
+      <div class="menu-panel" data-panel="viandes">
+        <div class="menu-group">
+          <h3>Les escalopes &amp; plats</h3>
+          <div class="menu-list">
+            <div class="menu-item"><span class="name">Escalope milanaise <span class="desc">Escalope de veau panée</span></span><span class="price">16 €</span></div>
+            <div class="menu-item"><span class="name">Escalope bolognaise <span class="desc">Escalope de veau panée, jambon, sauce bolognaise, mozzarella</span></span><span class="price">20,50 €</span></div>
+            <div class="menu-item"><span class="name">Escalope Carmelito <span class="desc">Escalope de veau panée, aubergines, sauce bolognaise, mozzarella</span></span><span class="price">20 €</span></div>
+            <div class="menu-item"><span class="name">Escalope Lamberti <span class="desc">Escalope de veau, saumon fumé, champignons, crème fraîche, mozzarella</span></span><span class="price">20 €</span></div>
+            <div class="menu-item"><span class="name">Escalope Bella Roma <span class="desc">Escalope de veau, jambon de Parme, crème fraîche, champignons, mozzarella</span></span><span class="price">19,50 €</span></div>
+            <div class="menu-item"><span class="name">Escalope Marsala <span class="desc">Escalope de veau, crème fraîche, champignons, Marsala fine</span></span><span class="price">18 €</span></div>
+            <div class="menu-item"><span class="name">Osso bucco de veau à la milanaise</span><span class="price">19,50 €</span></div>
+            <div class="menu-item"><span class="name">Pavé de saumon</span><span class="price">15 €</span></div>
+          </div>
+        </div>
+        <div class="menu-group">
+          <h3>Les viandes</h3>
+          <div class="menu-list">
+            <div class="menu-item"><span class="name">Carpaccio de bœuf <span class="desc">Environ 120 g</span></span><span class="price">11,50 €</span></div>
+            <div class="menu-item"><span class="name">Double carpaccio de bœuf <span class="desc">Environ 240 g</span></span><span class="price">17 €</span></div>
+            <div class="menu-item"><span class="name">Brochette de bœuf <span class="desc">Environ 180 g</span></span><span class="price">17,50 €</span></div>
+            <div class="menu-item"><span class="name">Pavé de rumsteck <span class="desc">Environ 200 g</span></span><span class="price">19 €</span></div>
+            <div class="menu-item"><span class="name">Steak haché grillé <span class="desc">Environ 180 g</span></span><span class="price">13,50 €</span></div>
+            <div class="menu-item"><span class="name">Sauce gorgonzola</span><span class="price">1,50 €</span></div>
+            <div class="menu-item"><span class="name">Sauce poivre</span><span class="price">1 €</span></div>
+          </div>
+          <div class="menu-note">Accompagnement au choix : salade, haricots verts, frites, pommes sautées, linguine, penne ou tagliatelle. Tarifs indicatifs relevés en salle — merci de les reconfirmer avec l'établissement.</div>
+        </div>
+      </div>
+
+      <!-- ENTREES -->
+      <div class="menu-panel" data-panel="entrees">
+        <div class="menu-group">
+          <h3>Les entrées</h3>
+          <div class="menu-list">
+            <div class="menu-item"><span class="name">Avocat crevettes <span class="desc">Salade, avocat, crevettes, sauce cocktail</span></span><span class="price">10,50 €</span></div>
+            <div class="menu-item"><span class="name">Salade lardons, œuf poché</span><span class="price">8,50 €</span></div>
+            <div class="menu-item"><span class="name">Crottin de chèvre <span class="desc">Toast de chèvre chaud sur lit de salade, lardons</span></span><span class="price">12,50 €</span></div>
+            <div class="menu-item"><span class="name">Tomates mozzarella <span class="desc">Tomates fraîches, mozzarella di bufala, anchois, câpres, huile d'olive, basilic</span></span><span class="price">11 €</span></div>
+            <div class="menu-item"><span class="name">Assiette de charcuterie italienne <span class="desc">Jambon de Parme, mortadelle, coppa</span></span><span class="price">13,50 €</span></div>
+            <div class="menu-item"><span class="name">Assiette de jambon de Parme</span><span class="price">14 €</span></div>
+          </div>
+        </div>
+        <div class="menu-group">
+          <h3>Les entrées chaudes</h3>
+          <div class="menu-list">
+            <div class="menu-item"><span class="name">Calamars fritti <span class="desc">Beignets de calamars</span></span><span class="price">14,50 €</span></div>
+            <div class="menu-item"><span class="name">Scampi fritti <span class="desc">Beignets de crevettes</span></span><span class="price">14,50 €</span></div>
+            <div class="menu-item"><span class="name">Frito misto <span class="desc">Beignets de calamars et crevettes</span></span><span class="price">15,50 €</span></div>
+            <div class="menu-item"><span class="name">Aubergines parmigiana <span class="desc">Sauce tomate, jambon, aubergine, mozzarella, parmesan</span></span><span class="price">10 €</span></div>
+          </div>
+        </div>
+        <div class="menu-group">
+          <h3>Les salades</h3>
+          <div class="menu-list">
+            <div class="menu-item"><span class="name">Salade Bella Roma <span class="desc">Salade, jambon de Parme, mozzarella, champignons, coppa, parmesan</span></span><span class="price">15,50 €</span></div>
+            <div class="menu-item"><span class="name">Salade exotique <span class="desc">Salade, tomates, champignons, cœur de palmier, avocat</span></span><span class="price">10 €</span></div>
+            <div class="menu-item"><span class="name">Entre terre et mer <span class="desc">Salade, tomates, saumon fumé, jambon de Parme, œuf</span></span><span class="price">16,50 €</span></div>
+            <div class="menu-item"><span class="name">Salade toi &amp; moi <span class="desc">Salade, tomates, cœurs de palmiers, avocats, œufs, crevettes, sauce cocktail</span></span><span class="price">11 €</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ENFANTS -->
+      <div class="menu-panel" data-panel="enfants">
+        <div class="menu-group">
+          <h3>Menu Bambino — jusqu'à 10 ans</h3>
+          <div class="menu-list" style="grid-template-columns:1fr;">
+            <div class="menu-item"><span class="name">Formule complète <span class="desc">Entrée : salade de tomates ou œuf mayonnaise · Plat au choix : jambon-frites, pizza viande hachée ou jambon, pâtes bolognaise ou pâtes au beurre · Dessert : glace 2 boules au choix ou glace Smarties</span></span><span class="price">9 €</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- DESSERTS -->
+      <div class="menu-panel" data-panel="desserts">
+        <div class="menu-group">
+          <h3>Desserts maison</h3>
+          <div class="menu-list">
+            <div class="menu-item"><span class="name">Tiramisu</span><span class="price">7,50 €</span></div>
+            <div class="menu-item"><span class="name">Mousse au chocolat</span><span class="price">6 €</span></div>
+            <div class="menu-item"><span class="name">Salade de fruits frais</span><span class="price">7,50 €</span></div>
+            <div class="menu-item"><span class="name">Crème brûlée</span><span class="price">5 €</span></div>
+            <div class="menu-item"><span class="name">Café gourmand</span><span class="price">7,50 €</span></div>
+            <div class="menu-item"><span class="name">Tarte tatin <span class="desc">Glace vanille, sauce caramel et chantilly</span></span><span class="price">6,50 €</span></div>
+            <div class="menu-item"><span class="name">Moelleux au chocolat <span class="desc">Glace vanille, sauce chocolat et chantilly</span></span><span class="price">6,50 €</span></div>
+          </div>
+        </div>
+        <div class="menu-group">
+          <h3>Nos coupes glacées</h3>
+          <div class="menu-list">
+            <div class="menu-item"><span class="name">Dame blanche <span class="desc">Vanille intense, sauce chocolat et chantilly</span></span><span class="price">7 €</span></div>
+            <div class="menu-item"><span class="name">Pistacchio <span class="desc">Pistache, chocolat, sauce chocolat et chantilly</span></span><span class="price">7 €</span></div>
+            <div class="menu-item"><span class="name">Jamaïque <span class="desc">Rhum-raisins, café pur arabica, sauce café et chantilly</span></span><span class="price">7 €</span></div>
+            <div class="menu-item"><span class="name">Panier de fruits rouges <span class="desc">Sorbets cerise, framboise et cassis, sauce fraise et chantilly</span></span><span class="price">7 €</span></div>
+            <div class="menu-item"><span class="name">Bella Roma <span class="desc">Spéculoos, stracciatella, vanille, sauce chocolat et chantilly</span></span><span class="price">7 €</span></div>
+            <div class="menu-item"><span class="name">Banana split <span class="desc">Chocolat, vanille intense, cœur de fraise, banane entière</span></span><span class="price">7,50 €</span></div>
+            <div class="menu-item"><span class="name">Friandise <span class="desc">Caramel beurre salé, vanille, noisette, sauce caramel et chantilly</span></span><span class="price">7 €</span></div>
+            <div class="menu-item"><span class="name">Chocolat liégeois</span><span class="price">7 €</span></div>
+            <div class="menu-item"><span class="name">Café liégeois</span><span class="price">7 €</span></div>
+          </div>
+        </div>
+        <div class="menu-group">
+          <h3>Composez votre coupe</h3>
+          <div class="menu-list">
+            <div class="menu-item"><span class="name">1 boule</span><span class="price">2,30 €</span></div>
+            <div class="menu-item"><span class="name">2 boules</span><span class="price">4,20 €</span></div>
+            <div class="menu-item"><span class="name">3 boules</span><span class="price">5,80 €</span></div>
+            <div class="menu-item"><span class="name">Supplément chantilly</span><span class="price">0,60 €</span></div>
+            <div class="menu-item"><span class="name">Supplément sauce <span class="desc">Chocolat chaud, caramel, café ou fraise</span></span><span class="price">0,60 €</span></div>
+          </div>
+          <div class="menu-note">Parfums au choix : vanille intense, chocolat noir, café pur arabica, caramel beurre salé, rhum-raisins pâtissier, menthe fraîcheur chocolat, cœur de fraise, pistache, stracciatella, spéculoos, noisette, noix de coco, citron intense, cassis intense, framboise, cerise.</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div class="tile-band"></div>
+
+  <!-- VINS -->
+  <section class="menu-section" id="vins" style="background:#fff;">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">La cave</span>
+        <h2>Vins &amp; boissons</h2>
+        <p>Une sélection italienne — Ombrie, Sicile, Vénétie, Toscane, Pouilles — complétée de quelques vins français et de notre carte de bar.</p>
+      </div>
+
+      <div class="menu-group">
+        <h3>Vino Bianco</h3>
+        <div class="menu-list">
+          <div class="menu-item"><span class="name">Vigneto Torricella — Orvieto Classico Secco DOC "Bigi" <span class="desc">Umbria · Trebbiano, Grechetto, Verdello, Malvasia, Drupeggio</span></span><span class="price-multi">Verre 12cl 3,50 €<br>Btl 75cl 21 €</span></div>
+          <div class="menu-item"><span class="name">Piano Maltese Bianco — Terre Siciliane IGT "Rapitalà" <span class="desc">Sicilia · Grillo, Catarratto, Chardonnay</span></span><span class="price-multi">Btl 37,5cl 15 €<br>Btl 75cl 24 €</span></div>
+          <div class="menu-item"><span class="name">Zibibbo — Vino Liquoroso Terre Siciliane IGP "Pellegrino" <span class="desc">Sicilia · 100% Moscato di Alessandria</span></span><span class="price-multi">Verre 12cl 6 €<br>Btl 75cl 30 €</span></div>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <h3>Frizzante &amp; Spumante</h3>
+        <div class="menu-list">
+          <div class="menu-item"><span class="name">Lambrusco Grasparossa di Castelvetro Secco DOC "Gaetano Righi"</span><span class="price">Btl 75cl 20 €</span></div>
+          <div class="menu-item"><span class="name">Lambrusco Grasparossa di Castelvetro Amabile DOC "Gaetano Righi"</span><span class="price">Btl 75cl 20 €</span></div>
+          <div class="menu-item"><span class="name">Lambrusco di Modena Rosato Semisecco DOC "Civ &amp; Civ"</span><span class="price">Btl 75cl 20 €</span></div>
+          <div class="menu-item"><span class="name">Conegliano Valdobbiadene DOCG Prosecco Superiore "Bolla" <span class="desc">Veneto · 90% Glera, 10% Verdiso et cépages locaux</span></span><span class="price-multi">La coupe 6,50 €<br>Btl 75cl 27 €</span></div>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <h3>Vino Rosso</h3>
+        <div class="menu-list">
+          <div class="menu-item"><span class="name">Rétro Rosso — Verona IGT "Bolla" <span class="desc">Corvina, Rondinella, Merlot, Cabernet</span></span><span class="price">Btl 75cl 23,50 €</span></div>
+          <div class="menu-item"><span class="name">San Lorenzo — Chianti DOCG "Melini" <span class="desc">85% Sangiovese Grosso</span></span><span class="price-multi">Btl 37,5cl 15 €<br>Btl 75cl 24 €</span></div>
+          <div class="menu-item"><span class="name">Lilium Governo — Toscana IGT "Melini" <span class="desc">Sangiovese et cépages complémentaires</span></span><span class="price">Btl 75cl 29 €</span></div>
+          <div class="menu-item"><span class="name">Montepulciano d'Abruzzo DOC "Zaccagnini" <span class="desc">100% Montepulciano</span></span><span class="price">Btl 75cl 28,50 €</span></div>
+          <div class="menu-item"><span class="name">Maru — Negroamaro Salento IGT "Castello Monaci"</span><span class="price-multi">Btl 37,5cl 15 €<br>Btl 75cl 28 €</span></div>
+          <div class="menu-item"><span class="name">Coribante — Syrah/Malvasia Nera Salento IGT "Castello Monaci"</span><span class="price">Btl 75cl 32 €</span></div>
+          <div class="menu-item"><span class="name">Campo Reale — Nero d'Avola Sicilia DOC "Rapitalà"</span><span class="price-multi">Btl 37,5cl 15 €<br>Btl 75cl 24 €</span></div>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <h3>Vino Rosato</h3>
+        <div class="menu-list">
+          <div class="menu-item"><span class="name">Rosé delle Venezie IGT "Rosé Dell'Estate" <span class="desc">65% Corvina, 25% Rondinella, 10% Molinara</span></span><span class="price-multi">Verre 12cl 4 € · 25cl 9 €<br>50cl 13 € · Btl 75cl 20 €</span></div>
+          <div class="menu-item"><span class="name">Terre Siciliane IGT "Rosé Dell'Estate" <span class="desc">Nero d'Avola, Shiraz</span></span><span class="price">Btl 75cl 21 €</span></div>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <h3>Autres vins italiens &amp; vins français</h3>
+        <div class="menu-list">
+          <div class="menu-item"><span class="name">Montepulciano DOP "Terre Degli Cremi"</span><span class="price-multi">Verre 12cl 3,50 € · 25cl 9 €<br>50cl 12 € · 75cl 20 €</span></div>
+          <div class="menu-item"><span class="name">Merlot AOC "Ribeau Pierre"</span><span class="price-multi">25cl 6 € · 50cl 9 €</span></div>
+          <div class="menu-item"><span class="name">Côte de Provence AOC "Grimaud"</span><span class="price-multi">25cl 6 € · 50cl 9 €</span></div>
+        </div>
+      </div>
+
+      <div class="menu-group">
+        <h3>Apéritifs, digestifs &amp; boissons</h3>
+        <div class="menu-list">
+          <div class="menu-item"><span class="name">Spritz</span><span class="price">8,50 €</span></div>
+          <div class="menu-item"><span class="name">Gin Tonic</span><span class="price">7 €</span></div>
+          <div class="menu-item"><span class="name">Kir vin blanc <span class="desc">Cassis, mûre, pêche, cerise, fraise</span></span><span class="price">6,50 €</span></div>
+          <div class="menu-item"><span class="name">Kir royal Prosecco</span><span class="price">7 €</span></div>
+          <div class="menu-item"><span class="name">Américano / Campari</span><span class="price">4,50 € / 6 €</span></div>
+          <div class="menu-item"><span class="name">Whisky J&amp;B, Clan Campbell, Jack Daniel's, Monkey Shoulder <span class="desc">4cl</span></span><span class="price">6,50 – 7,50 €</span></div>
+          <div class="menu-item"><span class="name">Limoncello, Grappa, Amaretto</span><span class="price">5 €</span></div>
+          <div class="menu-item"><span class="name">Bières — Peroni, Moretti, Desperados, Heineken…</span><span class="price">3,50 – 4,50 €</span></div>
+          <div class="menu-item"><span class="name">San Pellegrino, Vittel, Perrier</span><span class="price">2,50 – 5,50 €</span></div>
+          <div class="menu-item"><span class="name">Espresso</span><span class="price">1,90 €</span></div>
+          <div class="menu-item"><span class="name">Cappuccino / Irish Coffee</span><span class="price">4 € / 7,50 €</span></div>
+        </div>
+        <div class="menu-note">Carte des boissons complète disponible en salle : jus de fruits, softs, digestifs et boissons chaudes.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tile-band"></div>
+
+  <!-- INFOS -->
+  <section class="info" id="infos">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Infos pratiques</span>
+        <h2>Venir chez Bella Roma</h2>
+        <p>À Saint-Leu-la-Forêt, sur la Rue de Paris — réservation conseillée le week-end.</p>
+      </div>
+      <div class="info-grid">
+        <div class="info-card">
+          <h3>Coordonnées</h3>
+          <div class="contact-line">
+            <span>📍</span>
+            <span><strong>Adresse</strong>115 Rue de Paris, 95320 Saint-Leu-la-Forêt</span>
+          </div>
+          <div class="contact-line">
+            <span>📞</span>
+            <span><strong>Téléphone</strong><a href="tel:+33139957079">01 39 95 70 79</a></span>
+          </div>
+          <div class="contact-line">
+            <span>🍕</span>
+            <span><strong>Sur place &amp; à emporter</strong>Terrasse chauffée aux beaux jours</span>
+          </div>
+          <div class="map-frame">
+            <iframe src="https://www.google.com/maps?q=115+Rue+de+Paris,+95320+Saint-Leu-la-For%C3%AAt&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Plan Bella Roma"></iframe>
+          </div>
+        </div>
+        <div class="info-card">
+          <h3>Horaires</h3>
+          <div class="hours-row"><span class="day">Lundi</span><span class="time">Fermé</span></div>
+          <div class="hours-row"><span class="day">Mardi</span><span class="time">12h–14h15 · 19h–22h</span></div>
+          <div class="hours-row"><span class="day">Mercredi</span><span class="time">12h–14h15 · 19h–22h</span></div>
+          <div class="hours-row"><span class="day">Jeudi</span><span class="time">12h–14h15 · 19h–22h</span></div>
+          <div class="hours-row"><span class="day">Vendredi</span><span class="time">12h–14h15 · 19h–22h45</span></div>
+          <div class="hours-row"><span class="day">Samedi</span><span class="time">12h–14h15 · 19h–22h45</span></div>
+          <div class="hours-row"><span class="day">Dimanche</span><span class="time">19h–22h</span></div>
+          <p style="font-size:0.82rem;color:#C9BE9D;margin-top:16px;">Horaires donnés à titre indicatif — un appel avant votre venue est toujours le plus sûr, surtout le week-end.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="script" style="font-size:1.6rem;color:var(--lemon);margin-bottom:6px;">Bella Roma</p>
+    <p>115 Rue de Paris, 95320 Saint-Leu-la-Forêt · <a href="tel:+33139957079">01 39 95 70 79</a></p>
+    <p style="margin-top:10px;">© <span id="year"></span> Bella Roma — Site non officiel réalisé à partir de la carte du restaurant.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const toggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  toggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const panels = document.querySelectorAll('.menu-panel');
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      tabBtns.forEach(b => b.classList.remove('active'));
+      panels.forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelector(`.menu-panel[data-panel="${btn.dataset.tab}"]`).classList.add('active');
+    });
+  });
+</script>
+
+</body>
+</html>
